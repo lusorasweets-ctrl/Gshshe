@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RollerCoin Miner Kâr Hesaplayıcı</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result.profit {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .result.loss {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .result h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .result-details {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 10px;
+            padding-top: 15px;
+        }
+
+        .amount {
+            font-weight: 600;
+        }
+
+        .icon {
+            font-size: 50px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⛏️ RollerCoin Kâr Hesaplayıcı</h1>
+        <p class="subtitle">Miner alım-satım kârınızı hesaplayın</p>
+
+        <div class="input-group">
+            <label for="parca1Fiyat">1. Parça Fiyatı (RLT)</label>
+            <input type="number" id="parca1Fiyat" step="0.01" placeholder="Örn: 10.50">
+        </div>
+
+        <div class="input-group">
+            <label for="parca2Fiyat">2. Parça Fiyatı (RLT)</label>
+            <input type="number" id="parca2Fiyat" step="0.01" placeholder="Örn: 8.00">
+        </div>
+
+        <div class="input-group">
+            <label for="parca3Fiyat">3. Parça Fiyatı (RLT)</label>
+            <input type="number" id="parca3Fiyat" step="0.01" placeholder="Örn: 12.00">
+        </div>
+
+        <div class="input-group">
+            <label for="minerFiyat">Miner Fiyatı (RLT)</label>
+            <input type="number" id="minerFiyat" step="0.01" placeholder="Örn: 25.00">
+        </div>
+
+        <div class="input-group">
+            <label for="craftFiyat">Craft (Birleştirme) Maliyeti (RLT)</label>
+            <input type="number" id="craftFiyat" step="0.01" placeholder="Örn: 5.00">
+        </div>
+
+        <div class="input-group">
+            <label for="satisFiyat">Satış Fiyatı (RLT)</label>
+            <input type="number" id="satisFiyat" step="0.01" placeholder="Örn: 50.00">
+        </div>
+
+        <div class="input-group">
+            <label for="pazarFiyat">Pazardaki Mevcut Fiyat (RLT)</label>
+            <input type="number" id="pazarFiyat" step="0.01" placeholder="Örn: 45.00">
+        </div>
+
+        <button class="btn" onclick="hesapla()">Kârı Hesapla</button>
+
+        <div id="sonuc" class="result"></div>
+    </div>
+
+    <script>
+        function hesapla() {
+            const parca1Fiyat = parseFloat(document.getElementById('parca1Fiyat').value) || 0;
+            const parca2Fiyat = parseFloat(document.getElementById('parca2Fiyat').value) || 0;
+            const parca3Fiyat = parseFloat(document.getElementById('parca3Fiyat').value) || 0;
+            const minerFiyat = parseFloat(document.getElementById('minerFiyat').value) || 0;
+            const craftFiyat = parseFloat(document.getElementById('craftFiyat').value) || 0;
+            const satisFiyat = parseFloat(document.getElementById('satisFiyat').value) || 0;
+            const pazarFiyat = parseFloat(document.getElementById('pazarFiyat').value) || 0;
+
+            if (parca1Fiyat === 0 && parca2Fiyat === 0 && parca3Fiyat === 0 && minerFiyat === 0 && craftFiyat === 0 && satisFiyat === 0) {
+                alert('Lütfen en az bir değer girin!');
+                return;
+            }
+
+            const toplamParcaFiyat = parca1Fiyat + parca2Fiyat + parca3Fiyat;
+            const toplamMaliyet = toplamParcaFiyat + minerFiyat + craftFiyat;
+            const kar = satisFiyat - toplamMaliyet;
+            const karYuzdesi = toplamMaliyet > 0 ? ((kar / toplamMaliyet) * 100).toFixed(2) : 0;
+
+            const sonucDiv = document.getElementById('sonuc');
+            sonucDiv.style.display = 'block';
+
+            if (kar > 0) {
+                sonucDiv.className = 'result profit';
+                sonucDiv.innerHTML = `
+                    <div class="icon">✅</div>
+                    <h2>Tebrikler! Kâr Ediyorsunuz</h2>
+                    <div class="result-details">
+                        <div class="result-row">
+                            <span>Parçalar Toplamı:</span>
+                            <span class="amount">${toplamParcaFiyat.toFixed(2)} RLT</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Toplam Maliyet:</span>
+                            <span class="amount">${toplamMaliyet.toFixed(2)} RLT</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Satış Fiyatı:</span>
+                            <span class="amount">${satisFiyat.toFixed(2)} RLT</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Pazar Fiyatı:</span>
+                            <span class="amount">${pazarFiyat.toFixed(2)} RLT</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Net Kâr:</span>
+                            <span class="amount">+${kar.toFixed(2)} RLT (${karYuzdesi}%)</span>
+                        </div>
+                    </div>
+                `;
+            } else if (kar < 0) {
+                sonucDiv.className = 'result loss';
+                sonucDiv.innerHTML = `
+                    <div class="icon">⚠️</div>
+                    <h2>Dikkat! Zarar Ediyorsunuz</h2>
+                    <div class="result-details">
+                        <div class="result-row">
+                            <span>Parçalar Toplamı:</span>
+                            <span class="amount">${toplamParcaFiyat.toFixed(2)} RLT</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Toplam Maliyet:</span>
+                            <span class="amount">${toplamMaliyet.toFixed(2)} RLT</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Satış Fiyatı:</span>
+                            <span class="amount">${satisFiyat.toFixed(2)} RLT</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Pazar Fiyatı:</span>
+                            <span class="amount">${pazarFiyat.toFixed(2)} RLT</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Net Zarar:</span>
+                            <span class="amount">${kar.toFixed(2)} RLT (${karYuzdesi}%)</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                sonucDiv.className = 'result loss';
+                sonucDiv.innerHTML = `
+                    <div class="icon">➖</div>
+                    <h2>Başabaş Durum</h2>
+                    <div class="result-details">
+                        <div class="result-row">
+                            <span>Parçalar Toplamı:</span>
+                            <span class="amount">${toplamParcaFiyat.toFixed(2)} RLT</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Toplam Maliyet:</span>
+                            <span class="amount">${toplamMaliyet.toFixed(2)} RLT</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Satış Fiyatı:</span>
+                            <span class="amount">${satisFiyat.toFixed(2)} RLT</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Net Sonuç:</span>
+                            <span class="amount">0.00 RLT (0%)</span>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    hesapla();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
